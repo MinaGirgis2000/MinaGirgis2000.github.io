@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mina Girgis | Electrical and computer engineering student</title>
+<meta name="description" content="Projects by Mina Girgis, an electrical and computer engineering student at Rutgers looking for a summer 2027 internship in embedded systems, mechatronics or electrical engineering.">
+<meta name="theme-color" content="#cbe5f0">
+<link rel="canonical" href="https://minagirgis2000.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://minagirgis2000.github.io/">
+<meta property="og:title" content="Mina Girgis | Electrical and computer engineering student">
+<meta property="og:description" content="Projects by an electrical and computer engineering student at Rutgers looking for a summer 2027 internship.">
+<meta property="og:image" content="https://minagirgis2000.github.io/assets/img/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of Mina Girgis’s portfolio, with photos of four projects">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/red-hat-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/red-hat-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="top">
+  <a class="name" href="#home" translate="no">Mina Girgis</a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="assets/Mina-Girgis-Resume.pdf">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>I’m Mina Girgis, an&nbsp;engineering student at&nbsp;Rutgers.</h1>
+    <div class="hero-side">
+      <div class="who">
+        <img src="assets/img/mina.webp" width="320" height="320" alt="Mina Girgis smiling, wearing glasses and a navy polo">
+        <p>Electrical and computer engineering, class of 2029</p>
+      </div>
+      <p>I’m looking for a summer 2027 internship in embedded systems, mechatronics or electrical engineering.</p>
+      <p class="actions">
+        <a class="btn" href="mailto:minagirgis1231@gmail.com">Email me</a>
+        <a class="link" href="assets/Mina-Girgis-Resume.pdf">Resume (PDF)</a>
+      </p>
+    </div>
+  </div>
+  <ul class="strip" aria-label="Jump to a build">
+    <li><a href="#temperature-monitor"><img class="t-board" src="assets/img/breadboard.webp" width="600" height="800" alt="">Temperature monitor</a></li>
+    <li><a href="#truss-bridge"><img class="t-bridge" src="assets/img/bridge-loaded.webp" width="714" height="339" alt="">Truss bridge</a></li>
+    <li><a href="#toy-train"><img class="t-train" src="assets/img/train-final.webp" width="936" height="1042" alt="">Toy train</a></li>
+    <li><a href="#playground"><img src="assets/img/playground.webp" width="800" height="600" alt="">Church playground</a></li>
+  </ul>
+</section>
+
+<div id="projects">
+
+<section class="monitor" id="temperature-monitor">
+  <div class="monitor-head">
+    <h2>Eight temperature sensors on one Arduino pin</h2>
+    <p class="lead">A new-member project for Rutgers Formula Racing, built with two teammates. It reads eight sensors, finds the hottest one, and blinks a warning light above 60&nbsp;°C.</p>
+  </div>
+  <figure class="board">
+    <img src="assets/img/breadboard.webp" width="600" height="800" alt="Breadboard with an Arduino Nano, a multiplexer chip, eight rows of resistors and diodes with yellow sensor wires, and a warning LED">
+    <span class="glow" aria-hidden="true"></span>
+  </figure>
+  <div class="demo" id="sensors">
+      <h3>Drag a sensor past 60&nbsp;°C</h3>
+      <div class="sliders"></div>
+      <p class="status" role="status"></p>
+      <label class="unplug"><input type="checkbox" id="unplug" name="unplug"><span class="box" aria-hidden="true"></span>Unplug sensor 3</label>
+      <p class="note">A simulation that follows the same rules as our Arduino code.</p>
+      <noscript><p>The live demo needs JavaScript. The code averages eight samples per sensor and scans all eight every 100&nbsp;ms.</p></noscript>
+  </div>
+  <details>
+    <summary>How the temperature monitor works<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+    <div class="deep">
+      <dl>
+        <div><dt>My part</dt><dd>Wrote most of the Arduino code, built and wired the sensing circuits, and helped troubleshoot</dd></div>
+        <div><dt>Team</dt><dd>Three people. A teammate drew the schematic in Altium.</dd></div>
+        <div><dt>When</dt><dd>September to November 2026</dd></div>
+        <div><dt>Parts</dt><dd>Arduino Nano, CD4051BE multiplexer, 2N7000 MOSFET, diodes, resistors, LED</dd></div>
+        <div><dt>Code</dt><dd><a href="https://github.com/dimitriantonov/rfr27-newmember-11">Team repository on GitHub</a></dd></div>
+      </dl>
+      <div class="prose">
+        <h3>Eight inputs, one pin</h3>
+        <p>Three digital pins tell the multiplexer which sensor to connect. The code waits 100&nbsp;microseconds for the voltage to settle, throws away the first reading, then averages the next eight. All eight sensors get read every 100&nbsp;ms, and the schematic has room for 16.</p>
+        <h3>A loose wire shouldn’t look like a cool sensor</h3>
+        <p>If a sensor comes unplugged, its voltage goes to one end of the scale. The code marks that sensor as invalid instead of turning it into a temperature. Try it with the unplug switch above.</p>
+        <pre tabindex="0" role="region" translate="no" aria-label="Arduino code from the temperature monitor"><code>// Flag readings very close to either ADC limit
+if (reading &lt;= 1 || reading &gt;= 1022) {
+  badReading = true;
+}</code></pre>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="truss" id="truss-bridge">
+  <div class="truss-head">
+    <h2>A truss bridge, predicted and then measured</h2>
+    <p class="lead">Four of us modeled a bridge, built it with force sensors inside, and hung a 15&nbsp;N weight from five joints. Move the weight to see where the model was right and where it missed.</p>
+  </div>
+  <div class="bridge">
+    <svg viewBox="0 0 1020 366" role="img" aria-label="The truss drawn to scale. The weight hangs from the chosen joint, and the four parts with sensors are colored by how hard they are pulled or pushed."></svg>
+    <fieldset>
+      <legend>Hang the weight from<span class="phone"> joint</span></legend>
+      <label><input type="radio" name="joint" value="1"><span><span class="word">Joint </span>1</span></label>
+      <label><input type="radio" name="joint" value="2"><span><span class="word">Joint </span>2</span></label>
+      <label><input type="radio" name="joint" value="3" checked><span><span class="word">Joint </span>3</span></label>
+      <label><input type="radio" name="joint" value="4"><span><span class="word">Joint </span>4</span></label>
+      <label><input type="radio" name="joint" value="5"><span><span class="word">Joint </span>5</span></label>
+    </fieldset>
+    <ol class="readings" aria-live="polite"></ol>
+    <noscript><p>The moving model needs JavaScript. With the weight at joint 3, sensor 2 was predicted to read 14.5&nbsp;N and measured 13.0&nbsp;N.</p></noscript>
+  </div>
+  <p class="verdict">Across all 20 readings, the model was off by about 2&nbsp;N (root mean square error). The best match was within 2%. Sensor 1 missed the most. With the weight at joint&nbsp;1, we predicted 12.2&nbsp;N and measured 7.3&nbsp;N. At joint&nbsp;4, we predicted 4.9&nbsp;N and measured only 1.1&nbsp;N.</p>
+  <div class="truss-photos">
+    <figure><img loading="lazy" src="assets/img/bridge-loaded.webp" width="714" height="339" alt="The finished green and blue bridge spanning two tables, with the 15 newton weight hanging from its middle joint"><figcaption>The real one, with the weight on joint 3</figcaption></figure>
+    <figure><img loading="lazy" src="assets/img/bridge-end.webp" width="455" height="661" alt="The bridge seen from one end on a wooden bench while a teammate connects a force sensor cable"><figcaption>Force sensors built into the frame</figcaption></figure>
+  </div>
+  <details>
+    <summary>How the bridge test works<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+    <div class="deep">
+      <dl>
+        <div><dt>Team</dt><dd>Four people, for our second-semester engineering course (ID3EA II)</dd></div>
+        <div><dt>When</dt><dd>February to May 2026</dd></div>
+        <div><dt>Tools</dt><dd>Ftool for the models, MATLAB to compare the results</dd></div>
+        <div><dt>Parts</dt><dd>PASCO bridge kit, 3D-printed PLA members, four force sensors</dd></div>
+      </dl>
+      <div class="prose">
+        <h3>Picking one of four designs</h3>
+        <p>We modeled four trusses in Ftool and moved a 15&nbsp;N load across each one. We built this design because it spread the forces most evenly and bent the least.</p>
+        <h3>Why it missed</h3>
+        <p>Each number is the average of two test runs. The real bridge mostly carried less force than the model said, probably because the joints flex and the sensors are noisy near zero. The model did get every direction right. Each part was pulled or pushed the way it said, and where it predicted no force we measured less than 1&nbsp;N.</p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="train" id="toy-train">
+  <div class="train-text">
+    <h2>A toy train that fits in a 4 by 4 by 6&nbsp;inch box</h2>
+    <p class="lead">Four of us designed it in Onshape and 3D-printed it for kids aged three to nine. The wheels roll, the cab door opens, and a push button turns on the headlight. I wired the light circuit myself.</p>
+    <h3>The hinge that failed</h3>
+    <p>The printed threads for the door hinge weren’t precise enough, so we switched to small metal pins and glue. Our next step would be a hinge that prints ready to use.</p>
+  </div>
+  <figure class="engine"><img loading="lazy" src="assets/img/train-final.webp" width="936" height="1042" alt="Computer model of the finished toy train, seen from the front corner"><figcaption>Our Onshape model of the final design</figcaption></figure>
+  <div class="versions">
+    <figure><img loading="lazy" src="assets/img/train-first.webp" width="190" height="206" alt="Model of the first train"><img loading="lazy" src="assets/img/wheels-first.webp" width="219" height="97" alt="Solid wheels"><figcaption><strong>First model.</strong> The axle spacing, the room inside and the button hole were all off.</figcaption></figure>
+    <figure><img loading="lazy" src="assets/img/train-final.webp" width="936" height="1042" alt="Model of the second train"><img loading="lazy" src="assets/img/wheels-final.webp" width="144" height="118" alt="Spoked wheels"><figcaption><strong>Second model.</strong> We fixed the spacing and the button hole, and cut spokes into the wheels.</figcaption></figure>
+  </div>
+</section>
+
+<section class="finance" id="finance-tracker">
+    <div>
+      <h2>A finance tracker that updates itself every night</h2>
+      <p class="lead">A Google Sheet that reads my bank’s alert emails, sorts every transaction, and checks itself against my statements.</p>
+      <p>Claude, an AI coding assistant, wrote the code. I designed the rules it follows and checked its results against five years of my own statements.</p>
+    </div>
+    <figure>
+      <table>
+        <thead><tr><th scope="col">Statement</th><th scope="col">Bank says</th><th scope="col">Sheet says</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Checking, <span class="nb">Nov 20</span></th><td>$1,842.60</td><td>$1,842.60</td><td>Match</td></tr>
+          <tr><th scope="row">Credit card, <span class="nb">Nov 5</span></th><td>$218.45</td><td>$218.45</td><td>Match</td></tr>
+          <tr class="found"><th scope="row">Checking, <span class="nb">Oct 23</span></th><td>$1,571.20</td><td>$1,371.20</td><td>Found <span class="wide">a missing </span>$200<span class="wide"> deposit and added it</span></td></tr>
+          <tr><th scope="row">Credit card, <span class="nb">Oct 5</span></th><td>$47.90</td><td>$47.90</td><td>Match</td></tr>
+        </tbody>
+      </table>
+      <figcaption>An example of the statement check. All numbers shown are made up.</figcaption>
+    </figure>
+</section>
+
+<section class="calc" id="calculator">
+  <img loading="lazy" src="assets/img/calculator.webp" width="444" height="615" alt="The calculator app running. It shows 12.5 times 8.0 equals 100.0 above a keypad with a blue equals button.">
+  <div>
+    <h2>My first program</h2>
+    <p>A desktop calculator in Java that I made in 9th grade. It takes mouse or keyboard input, and a friend helped me package it as an app.</p>
+    <p>Pressing = or Enter runs this. It reads the second number, then finishes the equation shown above the answer.</p>
+    <pre tabindex="0" role="region" translate="no" aria-label="Java code from the calculator"><code>case '=':
+case KeyEvent.VK_ENTER:
+    num2 = Double.parseDouble(input.getText());
+    equation.setText(equation.getText().concat(num2 + " = "));</code></pre>
+    <p><a class="link" href="https://github.com/MinaGirgis2000/CalculatorApp">Calculator code on GitHub</a></p>
+  </div>
+</section>
+</div>
+
+<section class="experience" id="experience">
+  <h2>Experience</h2>
+  <ol>
+    <li>
+      <img class="logo" loading="lazy" src="assets/img/logo-hugo-neu.webp" width="192" height="192" alt="Hugo Neu logo">
+      <h3>Student extern, Hugo Neu Corporation</h3>
+      <p class="when">September to December 2026, through the Rutgers MBS Externship</p>
+      <p>Our team built an online course on EV charging for people training with the New Jersey Reentry Corporation. I researched what employers look for in technicians, wrote and reviewed lessons, and helped prepare our weekly agendas and slides.</p>
+    </li>
+    <li>
+      <img class="logo" loading="lazy" src="assets/img/logo-academy-of-art.webp" width="192" height="192" alt="Academy of Art Highland Park logo">
+      <h3>Senior technologist, Academy of Art Highland Park</h3>
+      <p class="when">August 2023 to August 2025, then on call until November 2025</p>
+      <p>I moved the school from paper attendance to JackrabbitClass, kept its websites, DNS and contact databases running, and trained the techs who took over from me.</p>
+    </li>
+    <li>
+      <img class="logo" loading="lazy" src="assets/img/logo-chick-fil-a.webp" width="192" height="192" alt="Chick-fil-A logo">
+      <h3>Team member, Chick-fil-A</h3>
+      <p class="when">May to December 2026</p>
+      <p>I worked both the kitchen and the front counter in Edison, New Jersey.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="play" id="playground">
+  <img loading="lazy" src="assets/img/playground.webp" width="800" height="600" alt="Finished wooden playground with a green slide, climbing wall and swings on artificial turf at the edge of some woods">
+  <div>
+    <h2>A playground for my church</h2>
+    <p class="lead">For my Eagle Scout project I raised more than $4,100 and led the volunteers who installed the playset and its protective surfacing.</p>
+    <p>I’ve been in Troop&nbsp;111 since 2018 and earned Eagle Scout in 2024. I’ve also led 35 scouts through meetings and outdoor activities.</p>
+  </div>
+</section>
+
+<section class="record">
+  <div>
+    <h2>Certifications</h2>
+    <div class="cert">
+      <img loading="lazy" src="assets/img/badge-gfact.webp" width="480" height="480" alt="GIAC Foundational Cybersecurity Technologies badge">
+      <div>
+        <h3>GIAC Foundational Cybersecurity Technologies (GFACT)</h3>
+        <p>Issued October 2023, valid through October 2027</p>
+        <p><a class="link" href="https://www.credly.com/badges/a84231ac-d32d-46e6-9ff3-72e4e95c3f5e/public_url">Verify on Credly</a></p>
+      </div>
+    </div>
+    <div class="cert-line">
+      <h3>Laboratory Safety Training</h3>
+      <p>Rutgers Environmental Health &amp; Safety, October 2026</p>
+    </div>
+  </div>
+  <div>
+    <h2>Tools I use</h2>
+    <dl class="tools">
+      <div><dt>Hardware</dt><dd>Arduino, breadboarding, sensors, 3D printing</dd></div>
+      <div><dt>Code</dt><dd>C and C++, Python, Java, JavaScript, MATLAB</dd></div>
+      <div><dt>Software</dt><dd>Onshape, Git, Linux, Microsoft Office</dd></div>
+      <div><dt>Studying</dt><dd>Electrical and computer engineering, with a planned second major in computer science</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <h2>Hiring interns for summer 2027? I’d like to hear from you.</h2>
+  <p class="actions">
+    <a class="btn" href="mailto:minagirgis1231@gmail.com">minagirgis1231@gmail.com</a>
+  </p>
+  <ul>
+    <li><a href="assets/Mina-Girgis-Resume.pdf">Resume (PDF)</a></li>
+    <li><a href="https://www.linkedin.com/in/mina-girgis-137b291b2/">LinkedIn</a></li>
+    <li><a href="https://github.com/MinaGirgis2000">GitHub</a></li>
+  </ul>
+</footer>
+<script src="js/site.js" defer></script>
+</body>
+</html>
