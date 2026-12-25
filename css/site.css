@@ -228,7 +228,8 @@ figcaption{font-size:1rem;line-height:1.4;padding-top:.7rem}
 .tools div{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:.9rem 0}
 
 /* Contact */
-.contact{background:var(--blue);color:#fff;padding:var(--gap) var(--pad) calc(var(--gap) + env(safe-area-inset-bottom));display:grid;gap:2.25rem;justify-items:start}
+.contact{background:var(--blue);color:#fff;padding:var(--gap) var(--pad) calc(var(--gap) + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2.25rem clamp(2rem,5vw,5rem);align-items:center}
+.contact>div{display:grid;gap:1.75rem;justify-items:start}
 .contact h2{max-width:17ch;font-size:clamp(2.4rem,5.8vw,5.25rem)}
 .contact .btn{background:var(--sun);color:var(--ink)}
 .contact .btn:hover{background:#fff}
@@ -254,6 +255,8 @@ figcaption{font-size:1rem;line-height:1.4;padding-top:.7rem}
   .glow::before{width:70vw;height:70vw;left:-35vw;top:-35vw}
 }
 @media (max-width:760px){
+  .contact{grid-template-columns:minmax(0,1fr)}
+  .contact ul{column-gap:1.25rem}
   body{font-size:1.0625rem}
   h1{font-size:clamp(1.9rem,9.9vw,4.5rem)}
   .strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 1rem}
