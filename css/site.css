@@ -85,7 +85,6 @@ pre code{font:inherit}
 .glow::before{content:"";position:absolute;width:34vw;height:34vw;left:-17vw;top:-17vw;background:radial-gradient(closest-side,#fff 0,#ffd9c9 5%,#ff5a36d9 11%,#ff3b1a66 32%,transparent 72%);mix-blend-mode:screen}
 .hot .glow{opacity:1}
 .monitor-head{padding:clamp(3rem,6vw,5.5rem) clamp(1.5rem,4vw,4rem) 0 var(--pad);display:grid;gap:1.25rem;align-content:start}
-.monitor .lead{color:#c5d9e6}
 .monitor details{grid-column:1/-1;margin:0 var(--pad)}
 .demo{padding:2.5rem clamp(1.5rem,4vw,4rem) 2.5rem var(--pad);max-width:46rem;grid-column:1}
 .sliders{--h:15rem;position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin:1.4rem 3.2rem .4rem 0}
@@ -112,7 +111,7 @@ pre code{font:inherit}
 .sensor-col.off{--fill:#587187}
 .sensor-col.off input{cursor:not-allowed}
 .sensor-col.off output{color:#a9c0d0}
-.status{font-size:1.1875rem;font-weight:600;min-height:3.1em;margin:.9rem 0 .75rem}
+.status{font-weight:600;min-height:3.1em;margin:.9rem 0 .75rem}
 .unplug{display:inline-flex;align-items:center;gap:.7rem;cursor:pointer;font-weight:500;padding:.4rem 0}
 .unplug input{position:absolute;opacity:0}
 .unplug .box{width:3rem;height:1.7rem;border-radius:99px;background:#46627b;position:relative;transition:background .2s}
@@ -121,7 +120,7 @@ pre code{font:inherit}
 .unplug input:checked+.box,.unplug:hover input:checked+.box{background:var(--sun)}
 .unplug input:checked+.box::after{transform:translateX(1.3rem);background:var(--ink)}
 .unplug input:focus-visible+.box{outline:3px solid #fff;outline-offset:3px}
-.note{margin-top:.6rem;color:#a9c0d0;font-size:1rem}
+.note{margin-top:.6rem;font-size:1rem;line-height:1.4}
 
 /* Truss bridge */
 .truss{background:var(--mint);padding:var(--gap) var(--pad) 6.5rem}
@@ -157,7 +156,7 @@ pre code{font:inherit}
 .readings [data-kind=pull] .got i{background:var(--pull)}
 .readings [data-kind=push] .got i{background:var(--push)}
 .readings [data-kind=none] .got i{background:#5f7d6e}
-.verdict{margin:clamp(3rem,6vw,5rem) 0;max-width:46rem;font-size:clamp(1.25rem,1.9vw,1.7rem);line-height:1.4}
+.verdict{margin:clamp(3rem,6vw,5rem) 0;max-width:36em}
 .truss-photos{display:grid;grid-template-columns:2.11fr 1fr;gap:1.25rem;margin-bottom:clamp(2.5rem,5vw,4rem)}
 .truss-photos img{width:100%;aspect-ratio:714/339;object-fit:cover}
 .truss-photos figure+figure{display:grid;grid-template-rows:minmax(0,1fr) auto}
@@ -170,12 +169,11 @@ figcaption{font-size:1rem;line-height:1.4;padding-top:.7rem}
 .train-text h3{margin-top:1.5rem}
 .train-text p:last-child{max-width:36em;margin-top:-.75rem}
 .engine{width:min(100%,29.25rem);justify-self:center;margin-top:calc(var(--gap)*-1 - 4.5rem);position:relative}
-.engine figcaption{text-align:center;font-size:1.125rem;padding-top:1rem}
 .versions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,5rem);margin-top:clamp(3rem,6vw,5rem)}
 .versions figure{display:grid;align-content:start;grid-template-columns:auto auto 1fr;align-items:end;gap:1rem 1.75rem}
 .versions img:first-child{height:11rem;width:auto}
 .versions img:nth-child(2){height:5rem;width:auto}
-.versions figcaption{grid-column:1/-1;font-size:1.125rem;line-height:1.5;max-width:30em;padding-top:0}
+.versions figcaption{grid-column:1/-1;max-width:30em;padding-top:0}
 
 /* Software */
 .finance{background:var(--green);color:#f2f8f3;padding:var(--gap) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(2rem,5vw,5rem);align-items:center}
@@ -204,7 +202,6 @@ figcaption{font-size:1rem;line-height:1.4;padding-top:.7rem}
 .calc div{display:grid;gap:1.1rem;max-width:44rem;min-width:0}
 .calc p{max-width:36em}
 .calc pre{margin-top:0}
-.calc h2{font-size:clamp(1.8rem,3vw,2.6rem)}
 
 /* Experience */
 .experience{background:var(--sky);padding:var(--gap) var(--pad)}
@@ -213,7 +210,6 @@ figcaption{font-size:1rem;line-height:1.4;padding-top:.7rem}
 .experience .logo{width:4.5rem;height:4.5rem;border-radius:14px;grid-row:1/3}
 .experience h3,.when{grid-column:2}
 .experience li p:last-child{grid-column:3;grid-row:1/3;max-width:40rem;padding-left:clamp(0rem,3vw,3rem)}
-.experience h3{font-size:1.5rem}
 .when{color:var(--ink-soft)}
 
 /* Playground */
@@ -223,7 +219,6 @@ figcaption{font-size:1rem;line-height:1.4;padding-top:.7rem}
 
 /* Certifications and tools */
 .record{background:var(--mint);display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,7vw,7rem);padding:var(--gap) var(--pad)}
-.record h2{font-size:clamp(1.9rem,3.2vw,2.9rem)}
 .tools{margin-top:1.75rem}
 .tools div+div{border-top:1px solid #10253a33}
 .cert{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.75rem;align-items:center;margin-top:2rem}
@@ -235,9 +230,9 @@ figcaption{font-size:1rem;line-height:1.4;padding-top:.7rem}
 /* Contact */
 .contact{background:var(--blue);color:#fff;padding:var(--gap) var(--pad) calc(var(--gap) + env(safe-area-inset-bottom));display:grid;gap:2.25rem;justify-items:start}
 .contact h2{max-width:17ch;font-size:clamp(2.4rem,5.8vw,5.25rem)}
-.contact .btn{background:var(--sun);color:var(--ink);font-size:clamp(1.05rem,2vw,1.4rem);padding:1rem 1.8rem}
+.contact .btn{background:var(--sun);color:var(--ink)}
 .contact .btn:hover{background:#fff}
-.contact ul{display:flex;flex-wrap:wrap;gap:1rem 2rem;font-weight:600;font-size:1.1875rem}
+.contact ul{display:flex;flex-wrap:wrap;gap:1rem 2rem;font-weight:600}
 .contact ::selection{background:var(--sun)}
 
 @media (prefers-reduced-motion:no-preference){
@@ -249,7 +244,7 @@ figcaption{font-size:1rem;line-height:1.4;padding-top:.7rem}
 @media (max-width:1000px){
   .hero-text{grid-template-columns:1fr;gap:1.75rem}
   .hero-side{max-width:36rem}
-  .strip a{font-size:.95rem}
+  .strip a{font-size:1rem}
   .readings{grid-template-columns:1fr 1fr}
   .truss-head,.finance,.web,.record{grid-template-columns:minmax(0,1fr)}
   .monitor{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
@@ -280,9 +275,6 @@ figcaption{font-size:1rem;line-height:1.4;padding-top:.7rem}
   .bridge legend{float:none;margin:0 0 .6rem;width:100%}
   .bridge label>span{padding:.7rem 0;width:3.6rem;text-align:center}
   .readings{gap:1.5rem;grid-template-columns:1fr;margin-top:2rem}
-  .readings li{display:grid;grid-template-columns:auto 1fr;align-items:baseline}
-  .readings .kind{text-align:right}
-  .readings .bar{grid-column:1/-1}
   .finance table{font-size:1rem}
   .finance th,.finance td{padding:.8rem .25rem}
   .finance th:first-child{padding-left:.5rem}
@@ -301,7 +293,6 @@ figcaption{font-size:1rem;line-height:1.4;padding-top:.7rem}
   .play>div{padding-left:var(--pad)}
   .tools div{grid-template-columns:5.5rem 1fr}
   .cert{grid-template-columns:7.5rem minmax(0,1fr);gap:1.1rem;align-items:start}
-  .contact .btn{padding:.95rem 1.3rem}
 }
 
 /* Smallest phones, and pages zoomed to 400% */
