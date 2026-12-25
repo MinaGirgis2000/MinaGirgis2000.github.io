@@ -190,6 +190,9 @@ figcaption{font-size:1rem;line-height:1.4;padding-top:.7rem}
 .found{background:var(--sun)}
 .nb{white-space:nowrap}
 .phone{display:none}
+.web{background:var(--blue);color:#fff;padding:var(--gap) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.web>div{display:grid;gap:1.25rem}
+.web img{width:100%;border-radius:6px}
 .calc{background:var(--night);color:#eef6fa;padding:clamp(4rem,7vw,6.5rem) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(2rem,6vw,6rem);align-items:center}
 .calc img{width:min(100%,20rem);justify-self:center}
 .calc div{display:grid;gap:1.1rem;max-width:44rem;min-width:0}
@@ -242,7 +245,7 @@ figcaption{font-size:1rem;line-height:1.4;padding-top:.7rem}
   .hero-side{max-width:36rem}
   .strip a{font-size:.95rem}
   .readings{grid-template-columns:1fr 1fr}
-  .truss-head,.finance,.record{grid-template-columns:minmax(0,1fr)}
+  .truss-head,.finance,.web,.record{grid-template-columns:minmax(0,1fr)}
   .monitor{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
   .monitor-head{padding-right:var(--pad);padding-bottom:2.25rem}
   .demo{padding-right:var(--pad);padding-top:2rem}
@@ -284,6 +287,8 @@ figcaption{font-size:1rem;line-height:1.4;padding-top:.7rem}
   .experience li{grid-template-columns:3.5rem minmax(0,1fr);gap:.35rem 1rem}
   .experience .logo{width:3.5rem;height:3.5rem;border-radius:11px}
   .experience li p:last-child{grid-column:1/-1;grid-row:auto;margin-top:.6rem;padding-left:0}
+  /* Only the town half of the screenshot, so it stays readable */
+  .web img{aspect-ratio:1;object-fit:cover;object-position:100% 50%}
   .calc{grid-template-columns:minmax(0,1fr)}
   .calc img{width:min(72%,16rem);justify-self:start}
   .play>img{min-height:0;aspect-ratio:4/3}
