@@ -41,10 +41,8 @@ window.Mobile = class {
     this.root.style.setProperty('--k', this.k);
     this.tree = this.join(plan.tree, null, '0');
     // Shadows take their size from the piece they belong to
-    for (const { el } of this.pieces) {
-      const size = getComputedStyle(el);
-      for (const v of ['--w', '--h']) el.shade.style.setProperty(v, size.getPropertyValue(v));
-    }
+    const sizes = this.pieces.map(({ el }) => { const s = getComputedStyle(el); return ['--w', '--h'].map(v => [v, s.getPropertyValue(v)]); });
+    this.pieces.forEach(({ el }, i) => sizes[i].forEach(([v, size]) => el.shade.style.setProperty(v, size)));
     const used = new Set(this.pieces.map(p => p.id));
     this.root.querySelectorAll('.pc').forEach(el => {
       el.hidden = !used.has(el.id);

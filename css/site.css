@@ -14,8 +14,9 @@
 }
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html{background:var(--wall);scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--ink) var(--wall)}
-body{font:400 1.125rem/1.55 var(--text);color:var(--ink);background:var(--wall);-webkit-font-smoothing:antialiased;isolation:isolate}
+html{background:var(--wall);scroll-behavior:smooth;-webkit-tap-highlight-color:#ffc21f66;-webkit-text-size-adjust:100%;scrollbar-color:var(--ink) var(--wall)}
+body{font:400 1.125rem/1.55 var(--text);color:var(--ink);background:var(--wall);-webkit-font-smoothing:antialiased;isolation:isolate;overflow-wrap:break-word}
+a,button,summary,label{touch-action:manipulation}
 main,footer{position:relative;overflow-x:clip}
 /* One painted wall, lit from the top right and falling into shade lower down */
 .house{position:relative;background:
@@ -113,9 +114,9 @@ a.pc:hover .cap{text-decoration:underline;text-underline-offset:.24em;text-decor
 .wall section,.small{padding-top:clamp(7rem,10vw,9rem)}
 .wall section section,.small section,.wall .experience{padding-top:0}
 .tell{display:grid;grid-template-columns:minmax(0,1fr);gap:1.15rem;align-content:start;justify-items:start;min-width:0}
-.tell h4{margin-top:1.1rem;margin-bottom:-.65rem}
+.tell>h4{margin-top:1.1rem;margin-bottom:-.65rem}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--col)}
-.plate img,.plate table{border:clamp(6px,.7vw,10px) solid #fff;border-radius:5px;background:#fff;width:100%;box-shadow:var(--cast),0 1px 2px rgba(var(--shade),.35)}
+.plate img{border:clamp(6px,.7vw,10px) solid #fff;border-radius:5px;background:#fff;width:100%;box-shadow:var(--cast),0 1px 2px rgba(var(--shade),.35)}
 figcaption{font-size:1rem;line-height:1.4;padding-top:1.5rem}
 
 /* Shared "How it works" */
@@ -158,7 +159,7 @@ pre code{font:inherit}
   .sensor-col input::-moz-range-thumb{pointer-events:auto}
 }
 .sensor-col input:focus-visible{outline-offset:2px;border-radius:12px}
-.sensor-col output{height:2.8rem;display:grid;place-items:center;font-weight:800;font-size:1.1875rem}
+.sensor-col output{height:2.8rem;display:grid;place-items:center;font-weight:800;font-size:1.1875rem;font-variant-numeric:tabular-nums}
 .sensor-col .num{order:3;font-size:1rem;color:var(--soft);line-height:1}
 .sensor-col.over{--fill:var(--tomato)}
 .sensor-col.over output{color:#8f1b07}
@@ -215,7 +216,7 @@ pre code{font:inherit}
 .gauge i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transition:transform .5s var(--ease)}
 .readings [data-kind=pull] .gauge i{background:var(--pull)}
 .readings [data-kind=push] .gauge i{background:var(--tomato)}
-.gauge b{position:absolute;top:-.35rem;bottom:-.35rem;width:3px;margin-left:-1.5px;background:var(--ink);transition:left .5s var(--ease)}
+.gauge b{position:absolute;inset:-.35rem 0;margin-left:-1.5px;border-left:3px solid var(--ink);transition:transform .5s var(--ease)}
 .kind,.want{font-size:1rem;line-height:1.4}
 .kind{font-weight:700}
 .want{color:#3c4a4d}
@@ -245,21 +246,122 @@ pre code{font:inherit}
 .web figcaption{text-align:right}
 
 /* Smaller builds */
-.small{align-items:start;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto auto;row-gap:1.75rem}
+.small{align-items:start;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto;row-gap:1.75rem}
 .small section{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:1.75rem;align-items:start;min-width:0}
 .small figure{width:100%}
+#finance-tracker figure{order:-1}
 .small pre{padding-inline:1rem;font-size:.9rem}
-table{border-collapse:separate;border-spacing:0;line-height:1.35;font-size:1rem}
-th,td{text-align:right;padding:.8rem .7rem;border-bottom:1px solid #14171c33;vertical-align:top}
-tbody tr:last-child>*{border-bottom:0}
-th:first-child,td:last-child,thead th:last-child{text-align:left}
-thead th{font-weight:700;color:#3c4a4d;border-bottom:2px solid var(--ink)}
-tbody th{font-weight:700}
-td:last-child,thead th:last-child{padding-left:1.1rem;width:36%}
+
+/* The finance tracker's slides: a strip you can swipe, or step through with the arrows */
+.deck{position:relative;container:deck/inline-size;display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+.track{grid-column:1/-1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border:clamp(6px,.7vw,10px) solid #fff;border-radius:5px;background:#fff;box-shadow:var(--cast),0 1px 2px rgba(var(--shade),.35);font-size:.9375rem;line-height:1.35}
+.track::-webkit-scrollbar{display:none}
+.track>li{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;padding:1.5rem 2.5rem 1.6rem;display:flex;flex-direction:column;gap:.7rem}
+.deck h4{font:400 1.5rem/1.15 var(--metal);letter-spacing:-.015em}
+.deck h5{font:800 1rem/1.3 var(--text);margin-bottom:.45rem}
+.deck b{font-weight:700}
+.deck dl div{display:flex;padding:0;border:0;gap:.75rem}
+.deck dt{font-weight:400}
+.top-line{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.sample{flex:none;background:var(--sun);font-weight:700;font-size:.875rem;padding:.2rem .65rem;border-radius:99px}
+.tick,.go{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tick{width:1.25rem}
+.go{width:1.75rem;align-self:center}
+.deck .sums div{justify-content:space-between;padding:.3rem 0;border-top:1px solid #14171c26}
+.deck .sums div:first-child{border-top:0}
+.deck .sums .sum{font-weight:800}
+.deck .sums .sum dt{font-weight:800}
+.deck .sums .sum~.sum{border-top:2px solid var(--ink)}
+.deck .cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center;background:var(--cobalt);color:#fff}
+.cover h4{font-size:2.35rem;line-height:1.08;text-wrap:balance}
+.cover h4+p{margin-top:.9rem;font-size:1rem;line-height:1.45}
+.deck .facts{display:flex;gap:1.25rem;margin-top:1.6rem}
+.deck .facts div{flex-direction:column;gap:.1rem;flex:1}
+.facts dt{font:400 1.25rem/1.2 var(--metal);white-space:nowrap}
+.slip{background:#fff;color:var(--ink);padding:1.2rem 1.3rem;border-radius:5px;box-shadow:.9rem 1.1rem 1.3rem -.3rem #0a1c6680}
+.slip .top-line{margin-bottom:.6rem;gap:.35rem .5rem;flex-wrap:wrap}
+.slip .sums div{padding:.62rem 0}
+.ok{display:flex;gap:.5rem;font-weight:700;color:var(--cobalt);padding-top:.7rem;border-top:2px solid var(--ink)}
+.flow{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.15fr) auto minmax(0,1fr);gap:.9rem;align-items:stretch;margin-top:.4rem}
+.flow>ul{display:flex;flex-direction:column;justify-content:space-evenly;gap:.8rem}
+.flow>ul b,.flow>ul span{display:block}
+.script{background:var(--ink);color:#fff;border-radius:5px;padding:1.2rem 1.15rem;display:flex;flex-direction:column;justify-content:center;gap:.8rem}
+.script>b{font-size:1.0625rem;color:var(--sun)}
+.script ol{list-style:decimal;padding-left:1.2rem;display:grid;gap:.6rem}
+.script li::marker{font-variant-numeric:normal}
+.deck .tiles{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-block:2px solid var(--ink)}
+.deck .tiles div{flex-direction:column;gap:.1rem}
+.tiles dd{font:800 1.25rem/1.2 var(--text);letter-spacing:-.01em}
+.halves{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.25rem;margin-top:.4rem}
+.halves>div{display:flex;flex-direction:column}
+.halves .sums,.halves .bars{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.bars{display:grid;gap:.6rem}
+.bars li{display:grid;grid-template-columns:1fr auto;gap:.2rem .75rem}
+.bars i{grid-column:1/-1;height:.5rem;border-radius:9px;background:linear-gradient(var(--cobalt) 0 0) 0/var(--p) 100% no-repeat,#dfe9e8}
+.deck table{width:100%;border-collapse:separate;border-spacing:0}
+.deck th,.deck td{text-align:right;padding:.6rem .45rem;border-bottom:1px solid #14171c26;vertical-align:top}
+.deck th:first-child{text-align:left}
+.deck thead th{font-weight:700;color:#3c4a4d;border-bottom:2px solid var(--ink)}
+.deck tbody tr:last-child>*{border-bottom:0}
+.deck tbody th{font-weight:700}
+.deck .checks td:last-child,.deck .checks th:last-child{text-align:left;padding-left:1rem;width:31%}
+.deck .jobs th:first-child{padding-left:0}
+.deck .jobs td:last-child,.deck .jobs th:last-child{padding-right:0}
+.deck .jobs th,.deck .jobs td{padding-block:.34rem}
+.jobs .sum>*{font-weight:800;border-top:2px solid var(--ink)}
 .found{background:var(--sun)}
+.match{display:flex;gap:1rem;margin-top:auto;padding-top:.8rem;border-top:2px solid var(--ink)}
+.match span{display:block}
+.arrow{position:absolute;z-index:2;top:calc(50% - 1.5rem);width:3rem;height:3rem;border:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s}
+.arrow:hover{background:var(--sun);color:var(--ink)}
+.arrow:disabled{visibility:hidden}
+.arrow:focus-visible{border-radius:50%;box-shadow:0 0 0 4px #fff}
+.arrow svg{width:1.5rem;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.back{left:-.75rem}.next{right:-.75rem}
+.count{position:absolute;right:0;top:calc(100% + 1.5rem);font-size:1rem;line-height:1.4;font-weight:700}
+/* In a narrow strip each slide keeps its main point and the arrows move below */
+@container deck (max-width:600px){
+  .deck .roomy{display:none}
+  .track>li{padding:1.15rem 1.1rem 1.25rem}
+  .deck h4{font-size:1.25rem;text-wrap:balance}
+  .top-line{align-items:flex-start}
+  .slip .top-line{align-items:center}
+  .sample{font-size:.8125rem;padding:.2rem .55rem}
+  .deck .cover{grid-template-columns:minmax(0,1fr);gap:1.25rem;align-content:center}
+  .cover h4{font-size:1.55rem}
+  .cover h4+p{margin-top:.5rem;font-size:.9375rem}
+  .deck .facts{margin-top:.9rem;gap:.75rem}
+  .facts dt{font-size:1.05rem}
+  .slip{padding:.9rem 1rem}
+  .slip .sums div{padding:.35rem 0}
+  .flow{grid-template-columns:minmax(0,1fr);gap:.55rem;align-content:space-between;text-align:center}
+  .flow>ul{gap:.3rem}
+  .script{text-align:left}
+  .flow>ul span{display:none}
+  .flow .go{transform:rotate(90deg);justify-self:center;width:1.4rem}
+  .script{padding:.9rem 1rem;gap:.5rem}
+  .script ol{gap:.25rem}
+  .deck .tiles{display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1rem}
+  .halves{grid-template-columns:minmax(0,1fr)}
+  .deck table{font-size:.875rem}
+  .deck .checks th,.deck .checks td{padding:.68rem .1rem}
+  .deck .jobs th,.deck .jobs td{padding:.5rem .15rem}
+  .deck .checks td:last-child,.deck .checks th:last-child{padding-left:.5rem;width:auto}
+  .deck .checks .found th{padding-left:.3rem}
+  .arrow{position:static;margin-top:1.1rem}
+  .deck .count{position:static;align-self:center;margin-top:1.1rem;text-align:center}
+}
+@container deck (max-width:330px){.gross{display:none}}
+@container deck (max-width:310px){
+  .track>li{padding-inline:.8rem}
+  .deck table{font-size:.8125rem}
+  .acct{display:none}
+}
+@container deck (max-width:270px){.deck .checks{font-size:.75rem}}
 .nb{white-space:nowrap}
 .phone{display:none}
-.calc img{width:min(58%,13.5rem);margin:0 auto;border-radius:5px;box-shadow:var(--cast)}
+.calc{align-self:center}
+.calc img{width:min(72%,19rem);margin:0 auto;border-radius:5px;box-shadow:var(--cast)}
 
 /* Experience: the wire runs through every logo */
 .experience .title{padding-top:clamp(8rem,12vw,11rem);display:grid;grid-template-columns:minmax(0,1fr) 5.5rem minmax(0,1.7fr);gap:0 clamp(1.5rem,3.5vw,3rem);justify-items:start;text-align:left}
@@ -303,7 +405,7 @@ td:last-child,thead th:last-child{padding-left:1.1rem;width:36%}
 .slot-shade.on .slot{opacity:1}
 
 /* Without JavaScript nothing can hang, so the name and portrait simply stand there */
-html:not(.js) .pc,html:not(.js) .rig,html:not(.js) .sliders,html:not(.js) .panel,html:not(.js) .demo h4,html:not(.js) .demo .note,html:not(.js) .status,html:not(.js) .unplug,html:not(.js) .bridge .span,html:not(.js) #last-mobile{display:none}
+html:not(.js) .pc,html:not(.js) .rig,html:not(.js) .sliders,html:not(.js) .panel,html:not(.js) .demo h4,html:not(.js) .demo .note,html:not(.js) .status,html:not(.js) .unplug,html:not(.js) .arrow,html:not(.js) .count,html:not(.js) .bridge .span,html:not(.js) #last-mobile{display:none}
 html:not(.js) .hero h1{position:relative;width:auto;height:auto;clip-path:none;padding:8rem var(--pad) 0;font-size:clamp(3rem,11vw,9rem);line-height:.95}
 html:not(.js) #p-face{display:block;left:75%;top:20rem}
 
@@ -315,6 +417,7 @@ html:not(.js) #p-face{display:block;left:75%;top:20rem}
   .monitor .tell>.lead{max-width:36em}
   .monitor .board{width:min(100%,19rem);margin:4.5rem auto 0}
   .monitor .demo{margin-top:4.5rem}
+  .sensor-col output{font-size:1.0625rem}
   .head h3,.head .lead{grid-column:auto}
   .web{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
   .experience li,.experience .title{grid-template-columns:minmax(0,.8fr) 5.5rem minmax(0,1.9fr)}
@@ -325,7 +428,13 @@ html:not(.js) #p-face{display:block;left:75%;top:20rem}
   .versions img:nth-child(2){height:1.65rem}
   .panel label>span{padding-inline:.8rem}
 }
-@media (max-width:900px){table .wide{display:none}}
+
+/* Where the upright board would be cut off, the picture lies on its side, LED to the right */
+@media (max-width:760px),(max-width:1100px) and (max-height:560px){
+  .monitor .board{width:100%}
+  .glow{left:84.6%;top:36.6%}
+  .glow::before{width:18rem;height:18rem;left:-9rem;top:-9rem}
+}
 
 /* Phones and upright tablets: the mobile hangs above the text */
 @media (max-width:860px),(max-aspect-ratio:21/20){
@@ -356,10 +465,7 @@ html:not(.js) #p-face{display:block;left:75%;top:20rem}
   .pair,.play,.web,.monitor,.head,.proof{grid-template-columns:minmax(0,1fr)}
   .monitor .tell{grid-column:auto}
   .monitor .demo{margin-top:.5rem}
-  .monitor .board{width:100%;margin-top:3.5rem;aspect-ratio:4/3;overflow:visible}
-  .monitor .board img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 100%}
-  .glow{top:auto;bottom:47%}
-  .glow::before{width:22rem;height:22rem;left:-11rem;top:-11rem}
+  .monitor .board{margin-top:3.5rem}
   .sliders{--h:13rem;margin-right:3.1rem}
   .jword,.word{display:none}
   .jlabel{font-size:36px}
@@ -380,10 +486,6 @@ html:not(.js) #p-face{display:block;left:75%;top:20rem}
   .small{row-gap:9.5rem;grid-template-rows:none}
   .small section{grid-row:auto;grid-template-rows:none}
   .phone{display:inline}
-  table{font-size:.9375rem}
-  th,td{padding:.7rem .15rem}
-  th:first-child{padding-left:.5rem}
-  td:last-child,thead th:last-child{padding-left:.55rem;width:auto}
   #e-train{--w:92;--h:102}#e-truss{--w:140;--h:40}#e-play{--w:86;--h:58}#e-shop{--w:68;--h:61}
   #e-face{--w:84;--h:84}#e-face .disc,.shade .disc{border-width:4px}#e-slot{--w:34;--h:48}
   .slot{width:112px;height:112px;border-width:4px;font-size:16.5px;padding:0}
@@ -400,6 +502,7 @@ html:not(.js) #p-face{display:block;left:75%;top:20rem}
   dl div{grid-template-columns:5.2rem minmax(0,1fr)}
 }
 @media (max-width:380px){
+  .sensor-col output{font-size:.9375rem}
   .top nav{font-size:.9rem}
   .stack .cap{font-size:calc(12px/var(--k))}
 }
@@ -409,8 +512,8 @@ html:not(.js) #p-face{display:block;left:75%;top:20rem}
   .cert{grid-template-columns:4.75rem minmax(0,1fr)}
   .cert .h3{font-size:1.35rem}
   .stack .cap{font-size:calc(10.75px/var(--k))}
-  table{font-size:.875rem}
-  th,td{padding-inline:.15rem}
+  .track{font-size:.875rem}
   .sliders{margin-right:2.9rem}
+  .sensor-col output{font-size:.8125rem}
   .reach .btn{padding-inline:1.1rem}
 }

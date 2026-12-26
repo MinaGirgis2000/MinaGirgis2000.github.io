@@ -48,15 +48,15 @@
     <div class="window" aria-hidden="true"></div>
     <div class="shades" aria-hidden="true"></div>
     <canvas aria-hidden="true"></canvas>
-    <h1>Mina Girgis</h1>
-    <span class="pc" id="l0" aria-hidden="true"><span class="in"><b class="letter">M</b></span></span><span class="pc" id="l1" aria-hidden="true"><span class="in"><b class="letter">I</b></span></span><span class="pc" id="l2" aria-hidden="true"><span class="in"><b class="letter">N</b></span></span><span class="pc" id="l3" aria-hidden="true"><span class="in"><b class="letter">A</b></span></span><span class="pc" id="g0" aria-hidden="true"><span class="in"><b class="letter sur">G</b></span></span><span class="pc" id="g1" aria-hidden="true"><span class="in"><b class="letter sur">I</b></span></span><span class="pc" id="g2" aria-hidden="true"><span class="in"><b class="letter sur">R</b></span></span><span class="pc" id="g3" aria-hidden="true"><span class="in"><b class="letter sur">G</b></span></span><span class="pc" id="g4" aria-hidden="true"><span class="in"><b class="letter sur">I</b></span></span><span class="pc" id="g5" aria-hidden="true"><span class="in"><b class="letter sur">S</b></span></span>
-    <div class="pc" id="p-face"><span class="in"><img class="disc" src="assets/img/portrait.webp" width="520" height="520" alt="Mina Girgis smiling, wearing glasses and a navy polo"></span></div>
+    <h1 translate="no">Mina Girgis</h1>
+    <span class="pc" id="l0" aria-hidden="true" translate="no"><span class="in"><b class="letter">M</b></span></span><span class="pc" id="l1" aria-hidden="true" translate="no"><span class="in"><b class="letter">I</b></span></span><span class="pc" id="l2" aria-hidden="true" translate="no"><span class="in"><b class="letter">N</b></span></span><span class="pc" id="l3" aria-hidden="true" translate="no"><span class="in"><b class="letter">A</b></span></span><span class="pc" id="g0" aria-hidden="true" translate="no"><span class="in"><b class="letter sur">G</b></span></span><span class="pc" id="g1" aria-hidden="true" translate="no"><span class="in"><b class="letter sur">I</b></span></span><span class="pc" id="g2" aria-hidden="true" translate="no"><span class="in"><b class="letter sur">R</b></span></span><span class="pc" id="g3" aria-hidden="true" translate="no"><span class="in"><b class="letter sur">G</b></span></span><span class="pc" id="g4" aria-hidden="true" translate="no"><span class="in"><b class="letter sur">I</b></span></span><span class="pc" id="g5" aria-hidden="true" translate="no"><span class="in"><b class="letter sur">S</b></span></span>
+    <div class="pc" id="p-face"><span class="in"><img class="disc" fetchpriority="high" src="assets/img/portrait.webp" width="520" height="520" alt="Mina Girgis smiling, wearing glasses and a navy polo"></span></div>
     <a class="pc" id="p-train" href="#toy-train"><span class="in" style="--hold:-66%"><img src="assets/img/train-red.webp" width="936" height="1042" alt=""><span class="cap">Toy train</span></span></a>
-    <a class="pc" id="p-truss" href="#truss-bridge"><span class="in"><svg><use href="#s-truss"/></svg><span class="cap">Truss bridge</span></span></a>
+    <a class="pc" id="p-truss" href="#truss-bridge"><span class="in"><svg aria-hidden="true"><use href="#s-truss"/></svg><span class="cap">Truss bridge</span></span></a>
     <a class="pc" id="p-board" href="#temperature-monitor"><span class="in"><img src="assets/img/breadboard-flat.webp" width="400" height="940" alt=""><span class="cap">Temperature monitor</span></span></a>
-    <a class="pc" id="p-play" href="#playground"><span class="in"><svg><use href="#s-play"/></svg><span class="cap">Eagle Scout<span class="wide"> project</span></span></span></a>
-    <a class="pc" id="p-shop" href="#web-design"><span class="in"><svg><use href="#s-shop"/></svg><span class="cap">Web design<span class="wide"> business</span></span></span></a>
-    <a class="pc" id="p-hook" href="#contact"><span class="in"><svg><use href="#s-hook"/></svg><span class="cap">Open hook:<br>summer 2027</span></span></a>
+    <a class="pc" id="p-play" href="#playground"><span class="in"><svg aria-hidden="true"><use href="#s-play"/></svg><span class="cap">Eagle Scout<span class="wide"> project</span></span></span></a>
+    <a class="pc" id="p-shop" href="#web-design"><span class="in"><svg aria-hidden="true"><use href="#s-shop"/></svg><span class="cap">Web design<span class="wide"> business</span></span></span></a>
+    <a class="pc" id="p-hook" href="#contact"><span class="in"><svg aria-hidden="true"><use href="#s-hook"/></svg><span class="cap">Open hook:<br>summer 2027</span></span></a>
   </div>
   <div class="intro">
     <p class="is"><span>Engineering student,</span> <span>Eagle Scout,</span> <span>small business owner.</span></p>
@@ -79,7 +79,7 @@
         <div><dt>My part</dt><dd>Wrote most of the Arduino code, built and wired the sensing circuits, and helped troubleshoot</dd></div>
         <div><dt>Team</dt><dd>Three people. A teammate drew the schematic in Altium.</dd></div>
         <div><dt>When</dt><dd>September to November 2026</dd></div>
-        <div><dt>Parts</dt><dd>Arduino Nano, CD4051BE multiplexer, 2N7000 MOSFET, diodes, resistors, LED</dd></div>
+        <div><dt>Parts</dt><dd translate="no">Arduino Nano, CD4051BE multiplexer, 2N7000 MOSFET, diodes, resistors, LED</dd></div>
         <div><dt>Code</dt><dd><a class="link" href="https://github.com/dimitriantonov/rfr27-newmember-11">Team repository on GitHub</a></dd></div>
       </dl>
       <h4>Eight inputs, one pin</h4>
@@ -93,7 +93,7 @@ if (reading &lt;= 1 || reading &gt;= 1022) {
     </details>
   </div>
   <figure class="board" data-hang>
-    <img src="assets/img/breadboard-flat.webp" width="400" height="940" alt="The real breadboard, seen from above: an Arduino Nano, a multiplexer chip, eight rows of resistors and diodes with yellow sensor wires, and a warning LED">
+    <picture><source media="(max-width:760px),(max-width:1100px) and (max-height:560px)" srcset="assets/img/breadboard-wide.webp" width="940" height="400"><img src="assets/img/breadboard-flat.webp" width="400" height="940" alt="The real breadboard, seen from above: an Arduino Nano, a multiplexer chip, eight rows of resistors and diodes with yellow sensor wires, and a warning LED"></picture>
     <span class="glow" aria-hidden="true"></span>
   </figure>
   <div class="demo" id="sensors">
@@ -176,7 +176,7 @@ if (reading &lt;= 1 || reading &gt;= 1022) {
 <section class="web" id="web-design" data-rig="60" data-leaves="-.3:sun">
   <div class="tell">
     <h3>Websites for local businesses</h3>
-    <p class="lead">My side business, Mina Girgis Web Design, makes websites for shops and other small businesses in central New Jersey.</p>
+    <p class="lead">My side business, <span translate="no">Mina Girgis Web Design</span>, makes websites for shops and other small businesses in central New Jersey.</p>
     <p>Owners work with me from the first call to the launch. They get an exact price in writing before any work starts, a domain in their own name, and a walkthrough of how to run the site.</p>
     <a class="btn" href="https://mina-websites.minagirgis1231.workers.dev/">Visit the business site</a>
   </div>
@@ -189,23 +189,86 @@ if (reading &lt;= 1 || reading &gt;= 1022) {
 <div class="title" data-rig="70" data-leaves=".4:sun"><h2 data-hang="2">Smaller builds</h2></div>
 <div class="pair small" data-rig="60">
   <section id="finance-tracker">
-    <figure class="plate" data-hang>
-      <table>
-        <thead><tr><th scope="col">Statement</th><th scope="col">Bank says</th><th scope="col">Sheet says</th><th scope="col">Result</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Checking, <span class="nb">Nov 20</span></th><td>$1,842.60</td><td>$1,842.60</td><td>Match</td></tr>
-          <tr><th scope="row">Credit card, <span class="nb">Nov 5</span></th><td>$218.45</td><td>$218.45</td><td>Match</td></tr>
-          <tr class="found"><th scope="row">Checking, <span class="nb">Oct 23</span></th><td>$1,571.20</td><td>$1,371.20</td><td>Found <span class="wide">a missing </span>$200<span class="wide"> deposit and added it</span></td></tr>
-          <tr><th scope="row">Credit card, <span class="nb">Oct 5</span></th><td>$47.90</td><td>$47.90</td><td>Match</td></tr>
-        </tbody>
-      </table>
-      <figcaption>An example of the statement check. All numbers shown are made up.</figcaption>
-    </figure>
     <div class="tell">
     <h3>A finance tracker that updates itself every night</h3>
     <p class="lead">A Google Sheet that reads my bank’s alert emails, sorts every transaction, and checks itself against my statements.</p>
     <p>Claude, an AI coding assistant, wrote the code. I designed the rules it follows and checked its results against five years of my own statements.</p>
     </div>
+    <figure data-hang>
+      <div class="deck" role="group" aria-roledescription="carousel" aria-label="Finance tracker slides">
+        <ul class="track" tabindex="0" aria-label="Slides, use the arrow keys to move">
+          <li class="cover">
+            <div>
+              <h4>Personal finance automation</h4>
+              <p>Google Sheets, Apps Script, Gmail and Drive. Built with an AI coding assistant.</p>
+              <dl class="facts"><div><dt>11 PM</dt><dd>updates every night</dd></div><div><dt>5 years</dt><dd>of statements checked</dd></div><div><dt>3 jobs</dt><dd>pay and taxes tracked</dd></div></dl>
+            </div>
+            <div class="slip">
+              <p class="top-line"><b class="nb">Last night’s update</b><span class="sample">Sample data</span></p>
+              <dl class="sums"><div><dt>Paycheck</dt><dd>+$412.50</dd></div><div><dt>Grocery store</dt><dd>−$38.20</dd></div><div><dt>Gas station</dt><dd>−$41.75</dd></div><div><dt>Moved to savings</dt><dd>−$100.00</dd></div></dl>
+              <p class="ok"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>November statement: every line matches</p>
+            </div>
+          </li>
+          <li>
+            <h4>How it works</h4>
+            <p>No typing in transactions: the sheet fills and checks itself.</p>
+            <div class="flow">
+              <ul aria-label="Where the data comes from"><li><b>Bank alert emails</b><span>Every purchase, deposit and transfer</span></li><li><b>Monthly statements</b><span>Bank, card and brokerage PDFs</span></li><li><b>Pay stubs and W-2s</b><span>From job emails and uploads</span></li></ul>
+              <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
+              <div class="script"><b>Nightly script, <span class="nb">11 PM</span></b><ol><li>Reads new bank and job emails</li><li>Sorts them using my rules</li><li>Adds new rows to the sheet</li><li>Checks each statement</li><li>Files PDFs in Google Drive</li></ol></div>
+              <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
+              <ul aria-label="What it updates"><li><b>Transactions log</b><span>Every dollar in and out</span></li><li><b>Year and month views</b><span>Spending by category and store</span></li><li><b>Statement check</b><span>Flags anything missing or off</span></li><li><b>Jobs and taxes</b><span>Pay and taxes for every job</span></li></ul>
+            </div>
+          </li>
+          <li>
+            <div class="top-line"><h4>Overview</h4><span class="sample">Sample data</span></div>
+            <dl class="tiles"><div><dt>Current balance</dt><dd>$1,842.60</dd></div><div><dt>Savings</dt><dd>$650.00</dd></div><div><dt>This month’s income</dt><dd>$824.50</dd></div><div><dt>Invested</dt><dd>$1,120.00</dd></div><div class="roomy"><dt>Giving due</dt><dd>$27.41</dd></div></dl>
+            <div class="halves">
+              <div class="roomy"><h5>2026 summary</h5><dl class="sums"><div class="sum"><dt>Money in</dt><dd>$6,005.50</dd></div><div><dt>Restaurant job</dt><dd>$3,789.10</dd></div><div><dt>Family</dt><dd>$2,100.00</dd></div><div><dt>Online tasks and cashback</dt><dd>$116.40</dd></div><div class="sum"><dt>Money out</dt><dd>−$5,550.75</dd></div><div><dt>Spending</dt><dd>−$3,420.75</dd></div><div><dt>Invested and saved</dt><dd>−$1,770.00</dd></div><div><dt>Giving</dt><dd>−$360.00</dd></div><div class="sum"><dt>Left over</dt><dd>$454.75</dd></div></dl></div>
+              <div><h5>Where the money went</h5><ul class="bars"><li><span>Food and drinks</span><b>$1,026.20</b><i style="--p:100%"></i></li><li><span>Shopping</span><b>$855.20</b><i style="--p:83%"></i></li><li><span>Gas</span><b>$684.15</b><i style="--p:67%"></i></li><li><span>School</span><b>$513.10</b><i style="--p:50%"></i></li><li><span>Everything else</span><b>$342.10</b><i style="--p:33%"></i></li></ul></div>
+            </div>
+          </li>
+          <li>
+            <div class="top-line"><h4>Every statement, checked</h4><span class="sample">Sample data</span></div>
+            <p>Each line must match a row in the sheet: same amount, dated within 6 days. Anything else gets flagged.</p>
+            <table class="checks">
+            <thead><tr><th scope="col">Statement</th><th scope="col">Bank says</th><th scope="col">Sheet says</th><th scope="col" class="roomy">Lines</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><span class="nb acct">Credit card,</span> <span class="nb">Dec 5</span></th><td>$293.10</td><td>$299.40</td><td class="roomy">24 of 24</td><td>Match<span class="roomy">, 1 charge posts next month</span></td></tr>
+            <tr><th scope="row"><span class="nb acct">Checking,</span> <span class="nb">Nov 20</span></th><td>$1,842.60</td><td>$1,842.60</td><td class="roomy">17 of 17</td><td>Match</td></tr>
+            <tr><th scope="row"><span class="nb acct">Credit card,</span> <span class="nb">Nov 5</span></th><td>$218.45</td><td>$218.45</td><td class="roomy">23 of 23</td><td>Match</td></tr>
+            <tr class="found"><th scope="row"><span class="nb acct">Checking,</span> <span class="nb">Oct 23</span></th><td>$1,571.20</td><td>$1,371.20</td><td class="roomy">6 of 7</td><td>Found <span class="roomy">a missing </span>$200<span class="roomy"> deposit and added it</span></td></tr>
+            <tr><th scope="row"><span class="nb acct">Credit card,</span> <span class="nb">Oct 5</span></th><td>$47.90</td><td>$47.90</td><td class="roomy">34 of 34</td><td>Match</td></tr>
+            </tbody>
+            </table>
+            <div class="match roomy"><p><span>On the statement</span><b>Oct 14, GROCERY STORE #212, −$38.20</b></p><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg><p><span>On the sheet, 1 day apart</span><b>Oct 15, Grocery store, −$38.20</b></p></div>
+          </li>
+          <li>
+            <div class="top-line"><h4>Every job: pay and taxes</h4><span class="sample">Sample data</span></div>
+            <p class="roomy">Take-home pay comes from bank deposits, and taxes from each pay stub or W-2.</p>
+            <table class="jobs">
+            <thead><tr><th scope="col">Job</th><th scope="col" class="roomy">Started</th><th scope="col" class="gross">Gross</th><th scope="col">Taxes</th><th scope="col">Take-home</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Restaurant<span class="roomy"> team member</span></th><td class="roomy">May 2026</td><td class="gross">$4,210.40</td><td>$421.30</td><td>$3,789.10</td></tr>
+            <tr><th scope="row">Art studio<span class="roomy"> assistant</span></th><td class="roomy">Aug 2023</td><td class="gross">$2,950.00</td><td>$310.12</td><td>$2,639.88</td></tr>
+            <tr><th scope="row">Online <span class="roomy">data </span>tasks</th><td class="roomy">Feb 2026</td><td class="gross">$85.00</td><td>$0.00</td><td>$85.00</td></tr>
+            <tr class="sum"><th scope="row">Total</th><td class="roomy"></td><td class="gross">$7,245.40</td><td>$731.42</td><td>$6,513.98</td></tr>
+            </tbody>
+            </table>
+            <div class="halves">
+              <div><h5>The restaurant job’s taxes</h5><ul class="bars"><li><span>Social Security</span><b>$261.04</b><i style="--p:100%"></i></li><li><span>State income tax</span><b>$63.15</b><i style="--p:24%"></i></li><li><span>Medicare</span><b>$61.05</b><i style="--p:23%"></i></li><li><span>Other state taxes</span><b>$26.06</b><i style="--p:10%"></i></li><li><span>Federal income tax</span><b>$10.00</b><i style="--p:4%"></i></li></ul></div>
+              <div class="roomy"><h5>Read from each pay stub</h5><table class="jobs">
+              <thead><tr><th scope="col">Paid</th><th scope="col">Hours</th><th scope="col">Gross</th><th scope="col">Take-home</th></tr></thead>
+              <tbody><tr><th scope="row">Dec 10</th><td>24.50</td><td>$404.25</td><td>$363.82</td></tr><tr><th scope="row">Nov 26</th><td>22.00</td><td>$363.00</td><td>$326.70</td></tr><tr><th scope="row">Nov 12</th><td>26.25</td><td>$433.13</td><td>$389.82</td></tr></tbody></table></div>
+            </div>
+          </li>
+        </ul>
+        <button class="arrow back" type="button" aria-label="Previous slide" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p class="count" aria-live="polite">1 of 5</p>
+        <button class="arrow next" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <figcaption>Every dollar amount shown is made up.</figcaption>
+    </figure>
   </section>
   <section id="calculator">
     <figure class="calc" data-hang><img loading="lazy" src="assets/img/calculator.webp" width="444" height="615" alt="The calculator app running. It shows 12.5 times 8.0 equals 100.0 above a keypad with a blue equals button."></figure>
@@ -282,16 +345,16 @@ case KeyEvent.VK_ENTER:
     <div class="shades" aria-hidden="true"></div>
     <canvas aria-hidden="true"></canvas>
     <span class="pc" id="e-train" aria-hidden="true"><span class="in" style="--hold:-66%"><img loading="lazy" src="assets/img/train-red.webp" width="936" height="1042" alt=""></span></span>
-    <span class="pc" id="e-truss" aria-hidden="true"><span class="in"><svg><use href="#s-truss"/></svg></span></span>
-    <span class="pc" id="e-play" aria-hidden="true"><span class="in"><svg><use href="#s-play"/></svg></span></span>
+    <span class="pc" id="e-truss" aria-hidden="true"><span class="in"><svg aria-hidden="true"><use href="#s-truss"/></svg></span></span>
+    <span class="pc" id="e-play" aria-hidden="true"><span class="in"><svg aria-hidden="true"><use href="#s-play"/></svg></span></span>
     <span class="pc" id="e-face" aria-hidden="true"><span class="in"><img class="disc" loading="lazy" src="assets/img/portrait.webp" width="520" height="520" alt=""></span></span>
-    <span class="pc" id="e-shop" aria-hidden="true"><span class="in"><svg><use href="#s-shop"/></svg></span></span>
-    <button class="pc" id="e-slot" type="button" aria-pressed="false" data-shade="slot-shade"><span class="in"><svg><use href="#s-hook"/></svg><span class="slot">Summer 2027</span></span></button>
+    <span class="pc" id="e-shop" aria-hidden="true"><span class="in"><svg aria-hidden="true"><use href="#s-shop"/></svg></span></span>
+    <button class="pc" id="e-slot" type="button" aria-pressed="false" data-shade="slot-shade"><span class="in"><svg aria-hidden="true"><use href="#s-hook"/></svg><span class="slot">Summer 2027</span></span></button>
   </div>
   <div class="pair">
     <h2>Hiring interns for summer 2027? I’d like to hear from you.</h2>
     <div class="reach">
-      <a class="btn" href="mailto:minagirgis1231@gmail.com">minagirgis1231@gmail.com</a>
+      <a class="btn" translate="no" href="mailto:minagirgis1231@gmail.com">minagirgis1231@gmail.com</a>
       <ul>
         <li><a class="link" href="assets/Mina-Girgis-Resume.pdf">Resume (PDF)</a></li>
         <li><a class="link" href="https://www.linkedin.com/in/mina-girgis-137b291b2/">LinkedIn</a></li>

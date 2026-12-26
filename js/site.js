@@ -137,7 +137,7 @@
       row.querySelector('.big').innerHTML = `${Math.abs(m).toFixed(1)}<small> N</small>`;
       row.querySelector('.want').textContent = `Measured. The model predicted ${Math.abs(p).toFixed(1)} N.`;
       row.querySelector('.gauge i').style.transform = `scaleX(${Math.abs(m) / 15})`;
-      row.querySelector('.gauge b').style.left = `${Math.abs(p) / 15 * 100}%`;
+      row.querySelector('.gauge b').style.transform = `translateX(${Math.abs(p) / 15 * 100}%)`;
     });
   }
   show(Math.max(0, radios.findIndex(r => r.checked)));
@@ -328,7 +328,7 @@ function hangPage(main, start, onEnd) {
       }
       return groups.map((items, n) => ({ el: n ? null : el, items, y: items[0].t - el.dataset.rig }));
     });
-    const things = [...wall.querySelectorAll(solid)].map(spot).filter(b => b.r > b.l);
+    const things = [...wall.querySelectorAll(solid)].filter(e => !e.closest('.deck')).map(spot).filter(b => b.r > b.l);
     const beads = [...wall.querySelectorAll('.logo')].map(spot);
     const off = W < 760 ? 4 : 14;
     let dim = '', ink = '', x = start().end, from = hero.offsetHeight + hero.offsetTop - 2;
@@ -462,3 +462,39 @@ function hangPage(main, start, onEnd) {
   document.fonts.ready.then(build);
   return build;
 }
+
+// The finance tracker's slides. The strip scrolls by itself; the arrows only step it.
+(() => {
+  const deck = document.querySelector('.deck');
+  if (!deck) return;
+  const track = deck.querySelector('.track'), count = deck.querySelector('.count'), all = track.children.length;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const back = deck.querySelector('.back'), next = deck.querySelector('.next');
+  let at = 0, wait;
+  const show = n => {
+    if (n !== at) { at = n; count.textContent = `${at + 1} of ${all}`; }
+    // No arrow where there's nowhere to go; keyboard focus moves to the slides instead of vanishing with it
+    for (const [arrow, off] of [[back, at === 0], [next, at === all - 1]]) {
+      if (off && document.activeElement === arrow) track.focus({ preventScroll: true });
+      arrow.disabled = off;
+    }
+  };
+  const step = by => {
+    clearTimeout(wait);
+    show(Math.min(Math.max(at + by, 0), all - 1));
+    track.scrollTo({ left: at * track.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+  };
+  back.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  show(0);
+  track.addEventListener('keydown', e => {
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (by) { e.preventDefault(); step(by); }
+  });
+  // After a swipe, count the slide it settled on
+  track.addEventListener('scroll', () => {
+    clearTimeout(wait);
+    wait = setTimeout(() => show(Math.round(track.scrollLeft / track.clientWidth)), 140);
+  }, { passive: true });
+  new ResizeObserver(() => track.scrollTo({ left: at * track.clientWidth, behavior: 'auto' })).observe(track);
+})();
