@@ -1,7 +1,14 @@
+Dela Gothic One
+Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)
+
+Schibsted Grotesk
+Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
+
+Red Hat Mono
 Copyright 2021 Red Hat, Inc.,
 with Reserved Font Name Red Hat.
 
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
+Each of these fonts is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL
 
